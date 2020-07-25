@@ -138,45 +138,43 @@ getManager()->getCommunicationChannel()->broadcastEvent<CustomEvent>(getManager(
 
 In `OtherService.h`, registered to the second manager, the following handler is registered:
 ```c++
-cppcoro::generator<EventCallbackReturn> handleEvent(CustomEvent const * const evt) {
+Generator<bool> handleEvent(CustomEvent const * const evt) {
     getManager()->pushEvent<QuitEvent>(getServiceId(), this);
     getManager()->getCommunicationChannel()->broadcastEvent<QuitEvent>(getManager(), getServiceId());
 
-    // we dealt with it, don't let other services handle this event
-    co_yield EventCallbackReturn{false, false};
+    // we dealt with it, false means don't let other services handle this event
+    co_return false;
 }
 ```
 
 This event handler pushes a quit event on its own DependencyManager and broadcasts the same event type to the first DependencyManager, causing both threads to eventually exit and quitting the program.
 
-Let's look at the generator/co_yield syntax in more depth:
+Let's look at the generator/co_yield/co_return syntax in more depth:
 
 ### [Yielding Timer Example](https://github.com/volt-software/cppelix/tree/master/examples/yielding_timer_example)
 
 The yielding timer shows how long-running tasks can be prevented from locking up the event loop for too long. Let's look at the `handlEvent()` function in `UsingTimerService.h`:
 
 ```c++
-cppcoro::generator<EventCallbackReturn> handleEvent(TimerEvent const * const evt) { // (1)
-    /* ... skipped for brevity ... */
-
+Generator<bool> handleEvent(TimerEvent const * const evt) { // (1)
     for(uint32_t i = 0; i < 5; i++) {
         //simulate long task
         std::this_thread::sleep_for(std::chrono::milliseconds(40));
         LOG_INFO(_logger, "Timer {} completed 'long' task {} times", getServiceId(), i);
         // schedule us again later in the event loop for the next iteration, don't let other handlers handle this event.
-        co_yield EventCallbackReturn{true, false}; // (2)
+        co_yield false; // (2)
     }
 
     /* ... skipped for brevity ... */
 
-    co_yield EventCallbackReturn{false, false}; // (3)
+    co_return false; // (3)
 }
 ```
 
 [Coroutines](https://en.cppreference.com/w/cpp/language/coroutines) in C++20 have the following syntax: `co_await` operator for blocking/sleeping the current thread, until woken up by the task being waited on. `co_yield` operator for suspending execution (and returning execution to caller) with a specific value. `co_return` operator to complete execution with a specific value.
 
-Cppelix also uses [cppcoro](https://github.com/lewissbaker/cppcoro) which implements the generator aspect used. Generators essentially allow things like infinite data structures with lazy evaluation. This attribute is used by Cppelix to re-schedule the function later in the event loop.
+Cppelix uses [cppcoro](https://github.com/lewissbaker/cppcoro) under the hood to implement its own Generator type. Generators essentially allow things like infinite data structures with lazy evaluation. This attribute is used by Cppelix to re-schedule the function later in the event loop.
 
-The event handlers in Cppelix return generators with a return value of type `EventCallbackReturn` (see (1)). This struct contains two member variables: `bool continuable` and `bool allowOtherHandlers`. `continuable` determines if Cppelix has to schedule continuing the function later in the event loop and `allowOtherHandlers` allows the handler to prevent other handlers from handling the same event.
+The event handlers in Cppelix return generators with a return type `bool` (see (1)). The value returned determines if other handlers listening to the same event type (TimerEvent in this case) should also handle this specific event.
 
 (2) shows the syntax on how to suspend execution of the handler and request a re-scheduling later in the loop, whereas (3) shows how to finish execution. Every time (2) is called and Cppelix comes back around to continue executing the handler, execution resumes as if the `co_yield` was a function that just returned a result (which is always void). This allows for easy pausing by the programmer.
