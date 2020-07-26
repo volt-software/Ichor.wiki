@@ -1,1 +1,3 @@
 Welcome to the cppelix wiki!
+
+Cppelix is a re-imagining of Celix. A general introduction can be found [here](https://github.com/volt-software/cppelix/wiki/General-Introduction). For those already familiar with Celix, a page on the fundamental changes can be found [here](https://github.com/volt-software/cppelix/wiki/General-Introduction). If you're interested in some examples explained, that can be found [here](https://github.com/volt-software/cppelix/wiki/Examples).
