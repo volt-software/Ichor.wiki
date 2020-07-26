@@ -37,7 +37,7 @@ The biggest impact on Cppelix is that way that it forces users to think about th
 
 Conceptually, every change in the system, be it starting/stopping a service, requesting dependencies, executing tasks, is an event on the event loop and handled in order. However, to ensure real-time scheduling, two major features are used: C++20 coroutines and priority-based event scheduling. These two combined ensure that fixed-priority voluntary pre-emptive scheduling is possible.
 
-Although the target of Cppelix is running inside a container and thus cannot give any hard real-time promises, it is still valuable and possible to use Liu&Layland's (1973) Least Upper Bound or Bini&Buttazzo&Buttazzo's (2003) Hyperbolic Bound methods to verify schedulability. 
+Although the target of Cppelix is running inside a container and thus cannot give any hard real-time promises, it is still valuable and possible to use [Liu&Layland's (1973) Least Upper Bound](https://dl.acm.org/doi/10.1145/321738.321743) or [Bini&Buttazzo&Buttazzo's (2003) Hyperbolic Bound](https://ieeexplore.ieee.org/document/1214341) methods to verify schedulability. 
 
 By measuring the execution times of all events on a target system, it is possible to use these methods exactly because Cppelix flattens everything to a single thread.
 
