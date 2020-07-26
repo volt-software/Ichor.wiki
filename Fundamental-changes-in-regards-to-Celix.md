@@ -1,9 +1,3 @@
-Cppelix is a re-imagining of [Celix](https://github.com/apache/celix)/[OSGi](https://www.osgi.org/developer/specifications/), with a focus on usage in real-time/embedded systems.
-
-# Target audience
-
-While Cppelix focuses on real-time/embedded systems, there is a particular subset that is targeted. Using OSGi means that a system is big enough to have very dynamic, and often distributed, software system. Implicitly, this means that it is overkill to use on a single microcontroller. Rather, Cppelix is intended to be used on multi-core systems running a (real-time) OS, or within a (docker) container.
-
 # Important design decisions
 
 The [readme](https://github.com/volt-software/cppelix/blob/master/README.md) already lists a couple of reasons Cppelix was created, but there are motivations behind those.
