@@ -2,7 +2,7 @@
 
 The [readme](https://github.com/volt-software/cppelix/blob/master/README.md) already lists a couple of reasons Cppelix was created, but there are motivations behind those.
 
-### Reduce prevalence of multi-threading bugs
+## Reduce prevalence of multi-threading bugs
 
 The biggest issue in Celix right now is getting its programs stable and bug-free. [Especially](https://github.com/apache/celix/issues/268) [data](https://github.com/apache/celix/issues/205) [races](https://github.com/apache/celix/issues/188) [and](https://github.com/apache/celix/issues/129) [potential](https://github.com/apache/celix/issues/103) [deadlocks](https://github.com/apache/celix/issues/101) [occur](https://github.com/apache/celix/issues/222) [often](https://github.com/apache/celix/issues/221).
 
@@ -25,7 +25,7 @@ By allowing events pushed onto the loop to have a priority, high priority tasks 
 Further increasing the ability to control the execution of event loops, all user events, but not the dependency manager events, are implemented with C++20's coroutines. This allows the user control to "interrupt" execution of an event handler in a controlled manner. Every time the event handler yields, the event loop will schedule the continuation of the event handler at the end of the event loop.
 
 
-### Code as configuration
+## Code as configuration
 
 Configuring [celix bundles, celix containers](https://github.com/apache/celix/blob/master/documents/getting_started/creating_a_simple_bundle.md), [service dependencies](https://github.com/apache/celix/blob/master/documents/getting_started/using_services_with_cxx.md) is a lot of work in Celix. Moreover, adding dependencies or trackers are all done at run-time as well. Cppelix tries as much as possible to minimise the lines of code required to configure your software.
 
