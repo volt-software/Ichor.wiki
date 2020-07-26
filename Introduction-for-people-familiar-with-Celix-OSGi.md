@@ -6,7 +6,7 @@ While Cppelix focuses on real-time/embedded systems, there is a particular subse
 
 # Important design decisions
 
-The [readme](https://github.com/volt-software/cppelix/blob/master/README.md) already lists a couple of reasons Cppelix was created, but there are reasons behind those.
+The [readme](https://github.com/volt-software/cppelix/blob/master/README.md) already lists a couple of reasons Cppelix was created, but there are motivations behind those.
 
 ### Reduce prevalence of multi-threading bugs
 
