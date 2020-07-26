@@ -25,7 +25,7 @@ Cppelix mitigates this complexity with the following solutions:
 #### Event loop
 Cppelix forces users to allocate threads up-front and purposely decide which components execute on these threads. On top of that, Cppelix introduces an event loop which consumes the entire thread. Any function to be executed has to request to be run on this event loop, forcing the insertion and extraction of these requests be thread-safe, but nothing else. This removes the need for locking on big parts of the software and makes reasoning over code much more intuitive and thus, easier.
 
-#### Event Priorities & Preemption AKA Schedulability (partially implemented!)
+#### Event Priorities & Preemption AKA Schedulability
 By allowing events pushed onto the loop to have a priority, high priority tasks can be forced to run before other tasks, even if inserted at a later moment. 
 
 Further increasing the ability to control the execution of event loops, all user events, but not the dependency manager events, are implemented with C++20's coroutines. This allows the user control to "interrupt" execution of an event handler in a controlled manner. Every time the event handler yields, the event loop will schedule the continuation of the event handler at the end of the event loop.
@@ -37,7 +37,7 @@ Configuring [celix bundles, celix containers](https://github.com/apache/celix/bl
 
 Registering a new service, with properties, is very concise:
 ```c++
-dm.createServiceManager<Interface, Implementation>(RequiredList<ILogger, INetwork, IMore>, OptionalList<>, CppelixProperties{{"LogLevel", LogLevel::Trace}});
+dm.createService<Interface, Implementation>(RequiredList<ILogger, INetwork, IMore>, OptionalList<>, CppelixProperties{{"LogLevel", LogLevel::Trace}});
 ```
 
 This is equivalent to the following Celix code:
@@ -123,7 +123,7 @@ std::thread t1([&channel](){ // (1)
     DependencyManager dm{};
     channel.addManager(&dm); // (2)
     /* ... other registrations ... */
-    auto oneService = dm.createServiceManager<IOneService, OneService>(RequiredList<ILogger>, OptionalList<>); // (3)
+    auto oneService = dm.createService<IOneService, OneService>(RequiredList<ILogger>, OptionalList<>); // (3)
     dm.start(); // consume thread
 });
 ```
