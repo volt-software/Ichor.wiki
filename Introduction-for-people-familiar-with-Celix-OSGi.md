@@ -153,7 +153,7 @@ Let's look at the generator/co_yield/co_return syntax in more depth:
 
 ### [Yielding Timer Example](https://github.com/volt-software/cppelix/tree/master/examples/yielding_timer_example)
 
-The yielding timer shows how long-running tasks can be prevented from locking up the event loop for too long. Let's look at the `handlEvent()` function in `UsingTimerService.h`:
+The yielding timer shows how long-running tasks can be prevented from locking up the event loop for too long. Let's look at the `handleEvent()` function in `UsingTimerService.h`:
 
 ```c++
 Generator<bool> handleEvent(TimerEvent const * const evt) { // (1)
